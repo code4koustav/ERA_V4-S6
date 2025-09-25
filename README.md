@@ -28,26 +28,6 @@ This repository contains three iterative CNN model versions for MNIST classifica
 
 - `Experiment_1.ipynb`, `Experiment_2.ipynb`, `Experiment_3.ipynb`: Notebooks running each model version with data setup, model summary, and training/evaluation logs.
 
-### How to Run
-
-1. Install dependencies (PyTorch, torchvision, matplotlib, tqdm, torchsummary).
-2. Run any experiment notebook (`Experiment_1.ipynb`, `Experiment_2.ipynb`, or `Experiment_3.ipynb`) or import the models and utilities in your own script.
-3. Example (script):
-
-```python
-from utils import download_MNIST_data, data_loader, train_model, test_model
-from model_v3 import Net
-import torch.optim as optim, torch
-
-train, test = download_MNIST_data()
-train_loader, test_loader = data_loader(train, test, batch_size=64)
-device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
-model = Net().to(device)
-optimizer = optim.Adam(model.parameters(), lr=0.001)
-for epoch in range(1, 6):
-    train_model(model, device, train_loader, optimizer)
-    test_model(model, device, test_loader)
-```
 
 ### Model Comparison
 
